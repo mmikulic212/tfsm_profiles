@@ -1,0 +1,22 @@
+Value Filldown authorizationstatus (.*)
+Value Required license (\S+)
+Value description (.*)
+Value count (\S+)
+Value version (\S+)
+Value status (\S+)
+Value exportstatus (.*)
+Value reservationstatus (.*)
+Value totalreservedcount (\S+)
+
+Start
+ ^\s+Status: ${authorizationstatus} -> LICENSES
+
+LICENSES
+ ^.*\(${license}\):
+ ^\s+Description: ${description}
+ ^\s+Count: ${count}
+ ^\s+Version: ${version}
+ ^\s+Status: ${status}
+ ^\s+Export status: ${exportstatus}
+ ^\s+Reservation status: ${reservationstatus}
+ ^\s+Total reserved count: ${totalreservedcount} -> Record

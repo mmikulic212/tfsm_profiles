@@ -1,0 +1,16 @@
+Value PID (\S+)
+Value SN (\S+)
+Value CONFIRMCODE (\S+)
+Value STATUS (.*)
+
+Start
+ ^Overall status: -> OVERALL
+
+OVERALL
+ ^.*: PID:${PID},SN:${SN}
+ ^\s+Reservation status: ${STATUS}
+ ^\s+Last Confirmation code: ${CONFIRMCODE} -> Record
+ ^Specified license reservations: -> RESERVATIONS
+
+RESERVATIONS
+# TODO

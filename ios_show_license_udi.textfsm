@@ -1,0 +1,6 @@
+Value sn (\S+)
+Value pid (\S+)
+
+Start
+ ^\s+UDI: PID:${pid},SN:${sn}
+ 

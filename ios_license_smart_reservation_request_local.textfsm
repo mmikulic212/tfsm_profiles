@@ -1,0 +1,7 @@
+Value PID (\S+)
+Value SN (\S+)
+Value REQCODE (\S+)
+
+Start
+ ^UDI: PID:${PID},SN:${SN}
+ ^\s+Request code: ${REQCODE} -> Record

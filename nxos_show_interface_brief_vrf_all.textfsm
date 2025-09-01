@@ -1,0 +1,8 @@
+Value Filldown vrf (\S+)
+Value vlan (\S+)
+Value ipaddress (\S+)
+Value status (\S+)
+
+Start
+ ^IP Interface.*VRF "${vrf}"
+ ^Vlan${vlan}\s+${ipaddress}\s+${status} -> Record
